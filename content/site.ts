@@ -18,10 +18,14 @@ export const site = {
   description:
     "Zakaria Lahgaz is a full-stack web developer in the Washington, DC area building with Laravel, React, Node.js and MongoDB. Freelancing on Upwork since 2022.",
   email: "lahgazzakaria@gmail.com",
+  contact: {
+    heading: "Hiring for a developer role?",
+    // TODO(zak): only keep "I usually reply within a day" if it's true.
+    body: "Email is the fastest way to reach me. I usually reply within a day.",
+  },
   resume: {
     href: "/Zakaria-Lahgaz-Resume.pdf",
     // TODO(zak): replace public/Zakaria-Lahgaz-Resume.pdf whenever your resume changes.
-    updated: "2026-11",
   },
   links: {
     github: "https://github.com/Zakilhg",

@@ -5,10 +5,9 @@ import { Section } from "@/components/ui/Section";
 export function Contact() {
   return (
     <Section id="contact" title="Contact">
-      <p className="text-3xl font-semibold tracking-tight sm:text-4xl">Hiring for a developer role?</p>
+      <p className="text-3xl font-semibold tracking-tight sm:text-4xl">{site.contact.heading}</p>
       <p className="mt-4 max-w-[56ch] text-lg leading-relaxed text-muted">
-        Email is the fastest way to reach me. I usually reply within a day.
-        {/* TODO(zak): only keep "within a day" if it's true. */}
+        {site.contact.body}
       </p>
       <a
         href={`mailto:${site.email}`}

@@ -1,36 +1,90 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# zaklab.dev
 
-## Getting Started
+Personal portfolio of **Zakaria Lahgaz**, full-stack web developer (Laravel · React · Node.js · MongoDB).
 
-First, run the development server:
+Live: https://zaklab.dev
+
+## Stack
+
+| | |
+|---|---|
+| Framework | [Next.js 16](https://nextjs.org) (App Router), React 19, TypeScript (strict) |
+| Styling | Tailwind CSS v4, design tokens in `app/globals.css` |
+| Fonts | IBM Plex Sans + Mono, self-hosted at build time by `next/font` |
+| Theme | `next-themes` (follows the system setting; toggle in the header) |
+| Runtime deps | `next`, `react`, `react-dom`, `next-themes`. Nothing else. |
+
+Every page is pre-rendered to static HTML at build time. The only client-side component is the theme toggle.
+
+## Run it
+
+Requires Node.js 20.9+.
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
+npm run dev      # http://localhost:3000
+npm run build    # production build
+npm run start    # serve the production build
+npm run lint
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+No environment variables are needed.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Edit content
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+All copy lives in `content/`. You never need to touch a component to update the site.
 
-## Learn More
+| File | What it controls |
+|---|---|
+| `content/site.ts` | Name, role, hero text, availability, email, résumé path, social links |
+| `content/experience.ts` | Work history, education and training |
+| `content/skills.ts` | Skill groups and spoken languages |
+| `content/about.ts` | About paragraphs |
+| `content/projects.ts` | Case studies (see below) |
+| `public/Zakaria-Lahgaz-Resume.pdf` | The résumé the buttons link to. Replace the file and keep the name. |
 
-To learn more about Next.js, take a look at the following resources:
+### Add a project
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+1. Put images in `public/work/<slug>/`. Use `.webp` or `.avif` at about 1600 px wide.
+2. Add an entry to the `projects` array in `content/projects.ts`. A commented template sits right above it.
+3. That's all. The "Selected work" section, the nav link, `/work/<slug>`, its social share image and its sitemap entry are all generated from that entry.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+Case studies follow **problem → key decisions → result → next time**. Lead the `summary` with the outcome, and use a number when you have one.
 
-## Deploy on Vercel
+## Deploy
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+Built for [Vercel](https://vercel.com). Import the repo and keep the defaults; it needs no configuration or environment variables. Point the `zaklab.dev` domain at the project in **Settings → Domains**.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+If you deploy under another domain, change `site.url` in `content/site.ts`. Canonical URLs, Open Graph tags and the sitemap are all built from it.
+
+## Quality bar
+
+Checked before each release:
+
+- `npm run build` and `npm run lint` pass with zero warnings.
+- Lighthouse: mobile Performance 96–99; 100 for Accessibility, Best Practices and SEO.
+- axe-core (WCAG 2.2 AA plus best practices): zero violations in light and dark themes at 375 px and 1280 px.
+- No horizontal scroll at 375, 768, 1280 or 1920 px.
+- Every colour pair passes AA contrast (ratios noted in `app/globals.css`).
+
+## Project structure
+
+```
+app/
+  layout.tsx            fonts, metadata, theme provider, header/footer
+  page.tsx              home: hero → work → experience → skills → about → contact
+  work/[slug]/          case-study pages + per-project share image
+  opengraph-image.tsx   1200×630 share card, rendered at build time
+  sitemap.ts robots.ts  icon.svg apple-icon.png favicon.ico
+components/
+  layout/               Header, Footer, SkipLink, ThemeToggle
+  sections/             Hero, Work, Experience, Skills, About, Contact
+  work/                 ProjectCard, CaseStudy
+  ui/                   ButtonLink, Icon (inline SVG), Section
+  seo/                  PersonJsonLd, shared share-card renderer
+content/                all copy and data
+```
+
+## Open items
+
+Search the code for `TODO(zak)`. Each marker is something only the site owner can fill in.
