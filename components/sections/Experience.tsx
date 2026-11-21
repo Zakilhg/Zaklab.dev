@@ -40,6 +40,15 @@ export function Experience() {
               </p>
             )}
             <p className="mt-3 text-sm leading-relaxed text-muted">{e.detail}</p>
+            {e.highlights?.length ? (
+              <ul className="mt-4 flex flex-wrap gap-1.5" aria-label={`${e.title} coursework`}>
+                {e.highlights.map((h) => (
+                  <li key={h} className="rounded-md border border-border px-2 py-0.5 text-xs text-muted">
+                    {h}
+                  </li>
+                ))}
+              </ul>
+            ) : null}
           </li>
         ))}
       </ul>

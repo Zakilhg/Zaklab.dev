@@ -44,20 +44,38 @@ export type Credential = {
   org: string;
   detail: string;
   status?: string;
+  /** Short list of what the program covered. */
+  highlights?: string[];
 };
 
 export const education: Credential[] = [
   {
-    title: "IT Track",
-    org: "Year Up United · Washington, DC",
-    detail:
-      "Technical support, cloud computing, file management, AI fundamentals and professional workplace communication.",
-    status: "In progress",
-  },
-  {
     title: "Associate Degree, Digital Development",
     org: "OFPPT · Morocco",
-    // TODO(zak): name 2–3 things the program covered (e.g. PHP, JavaScript, SQL).
-    detail: "Web and software development.",
+    // TODO(zak): confirm the modules below match your program, and add your graduation year
+    // plus your end-of-studies project or internship (one line on what you built is ideal).
+    detail:
+      "Two-year Technicien Spécialisé program at OFPPT, Morocco’s national vocational training office, covering front-end, back-end and database development.",
+    highlights: [
+      "Programming fundamentals & algorithms",
+      "HTML, CSS & JavaScript",
+      "SQL & relational database design",
+      "PHP & Laravel",
+      "React, Node.js, Express & MongoDB",
+      "Git, agile teamwork & project delivery",
+    ],
+  },
+  {
+    title: "IT Track",
+    org: "Year Up United · Washington, DC",
+    status: "In progress",
+    detail: "Hands-on IT training alongside professional development.",
+    highlights: [
+      "Technical support",
+      "Cloud computing",
+      "File & systems management",
+      "AI fundamentals",
+      "Workplace communication",
+    ],
   },
 ];
