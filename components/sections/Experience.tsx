@@ -1,0 +1,48 @@
+import { education, experience } from "@/content/experience";
+import { Section } from "@/components/ui/Section";
+
+export function Experience() {
+  return (
+    <Section id="experience" title="Experience">
+      <ol className="space-y-12">
+        {experience.map((role) => (
+          <li key={`${role.org}-${role.start}`}>
+            <article>
+              <header className="flex flex-col gap-1 sm:flex-row sm:items-baseline sm:justify-between sm:gap-6">
+                <h3 className="text-lg font-semibold">
+                  {role.title} <span className="font-normal text-muted">· {role.org}</span>
+                </h3>
+                <p className="shrink-0 font-mono text-sm text-subtle">{role.period}</p>
+              </header>
+              <ul className="mt-4 space-y-2.5 text-muted">
+                {role.highlights.map((h) => (
+                  <li key={h} className="relative pl-5 leading-relaxed before:absolute before:left-0 before:top-[0.7em] before:h-px before:w-2.5 before:bg-accent">
+                    {h}
+                  </li>
+                ))}
+              </ul>
+            </article>
+          </li>
+        ))}
+      </ol>
+
+      <h3 className="mt-16 font-mono text-sm font-medium uppercase tracking-[0.14em] text-subtle">
+        Education &amp; training
+      </h3>
+      <ul className="mt-6 grid gap-4 sm:grid-cols-2">
+        {education.map((e) => (
+          <li key={e.title} className="rounded-lg border border-border bg-surface p-5">
+            <p className="font-semibold">{e.title}</p>
+            <p className="mt-1 text-sm text-muted">{e.org}</p>
+            {e.status && (
+              <p className="mt-3 inline-block rounded-full bg-accent-soft px-2.5 py-0.5 font-mono text-xs text-accent">
+                {e.status}
+              </p>
+            )}
+            <p className="mt-3 text-sm leading-relaxed text-muted">{e.detail}</p>
+          </li>
+        ))}
+      </ul>
+    </Section>
+  );
+}

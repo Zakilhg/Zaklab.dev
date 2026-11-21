@@ -10,7 +10,7 @@ export const site = {
   stackLine: "Laravel · React · Node.js · MongoDB",
   location: "Lorton, VA · Washington, DC area",
   // TODO(zak): confirm the roles and work setups you are open to.
-  availability: "Open to junior developer roles — DC area or remote",
+  availability: "Open to junior developer roles · DC area or remote",
   // Hero copy. Keep it specific: what you build, with what, and the proof.
   intro:
     "I build web applications with Laravel and the MERN stack. Since 2022 I’ve delivered client projects as a freelancer on Upwork, owning each one from requirements through deployment.",
