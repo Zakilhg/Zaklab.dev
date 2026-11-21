@@ -18,8 +18,12 @@ export function renderOg({ eyebrow, title, subtitle }: { eyebrow: string; title:
           color: "#e8eaed",
         }}
       >
-        <div style={{ display: "flex", alignItems: "center", gap: 16, fontSize: 28, color: "#34d399" }}>
-          <div style={{ width: 14, height: 14, borderRadius: 7, background: "#34d399" }} />
+        <div style={{ display: "flex", alignItems: "center", gap: 24, fontSize: 28, color: "#34d399" }}>
+          {/* zaklab symbol (Caret Z) — same paths as components/ui/Logo.tsx */}
+          <svg width="72" height="72" viewBox="0 0 256 256">
+            <path fill="#e8eaed" d="M39.25 28H216.75V68L96.75 188H156.75V228H39.25V188L159.25 68H39.25Z" />
+            <path fill="#34d399" d="M176.75 128H216.75V228H176.75Z" />
+          </svg>
           {eyebrow}
         </div>
         <div style={{ display: "flex", flexDirection: "column", gap: 20 }}>

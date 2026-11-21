@@ -51,6 +51,22 @@ All copy lives in `content/`. You never need to touch a component to update the 
 
 Case studies follow **problem → key decisions → result → next time**. Lead the `summary` with the outcome, and use a number when you have one.
 
+## Brand
+
+The logo is the **Caret Z**: a Z caught mid-keystroke, its last stroke a text caret (it also reads "Zl").
+Masters live in `public/brand/`:
+
+| File | Use |
+|---|---|
+| `zaklab-symbol.svg` / `-on-dark.svg` | Symbol in colour for light / dark backgrounds |
+| `zaklab-symbol-black.svg` / `-white.svg` | One-colour versions |
+| `zaklab-lockup.svg` / `-on-dark.svg` | Symbol + "zaklab" wordmark (IBM Plex Sans SemiBold, outlined; OFL licence) |
+| `zaklab-app-icon.svg`, `zaklab-avatar-1024.png` | App icon, and the avatar for GitHub or LinkedIn |
+
+Colours: ink `#17181A` / emerald `#047857` on light, and `#E8EAED` / mint `#34D399` on dark (`#0B0F14`).
+The favicon (`app/icon.svg`, `app/favicon.ico`) uses a small-size cut with a wider gap before the caret, so it
+stays open at 16 px. In the UI the symbol is `components/ui/Logo.tsx`.
+
 ## Deploy
 
 Built for [Vercel](https://vercel.com). Import the repo and keep the defaults; it needs no configuration or environment variables. Point the `zaklab.dev` domain at the project in **Settings → Domains**.
