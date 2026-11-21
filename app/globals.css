@@ -1,1 +1,114 @@
 @import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+/*
+ * Design tokens. Every text/background pair below passes WCAG AA (4.5:1) in both themes.
+ * Components use the semantic names (bg-bg, text-muted, text-accent …), never raw hex.
+ */
+:root {
+  --bg: #fafaf7;
+  --surface: #ffffff;
+  --fg: #17181a;
+  --muted: #4b4e55; /* 8.0:1 on --bg */
+  --subtle: #63666e; /* 5.5:1 on --bg */
+  --border: #e2e2dc;
+  --accent: #047857; /* 5.2:1 on --bg */
+  --accent-hover: #065f46;
+  --on-accent: #ffffff;
+  --accent-soft: #e3f3ea;
+}
+
+.dark {
+  --bg: #0b0f14;
+  --surface: #121821;
+  --fg: #e8eaed;
+  --muted: #b0b7c2; /* 9.5:1 on --bg */
+  --subtle: #8d96a3; /* 6.4:1 on --bg */
+  --border: #222b36;
+  --accent: #34d399; /* 10.0:1 on --bg */
+  --accent-hover: #6ee7b7;
+  --on-accent: #04241a;
+  --accent-soft: #0f2a22;
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-fg: var(--fg);
+  --color-muted: var(--muted);
+  --color-subtle: var(--subtle);
+  --color-border: var(--border);
+  --color-accent: var(--accent);
+  --color-accent-hover: var(--accent-hover);
+  --color-on-accent: var(--on-accent);
+  --color-accent-soft: var(--accent-soft);
+  --font-sans: var(--font-plex-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-plex-mono), ui-monospace, "SFMono-Regular", monospace;
+}
+
+/* Page container: 68rem max, 20px gutters on phones, 32px from sm up. */
+@utility wrap {
+  width: 100%;
+  max-width: 68rem;
+  margin-inline: auto;
+  padding-inline: 1.25rem;
+  @media (width >= 40rem) {
+    padding-inline: 2rem;
+  }
+}
+
+@layer base {
+  html {
+    color-scheme: light;
+    background-color: var(--bg);
+    -webkit-text-size-adjust: 100%;
+  }
+  html.dark {
+    color-scheme: dark;
+  }
+  body {
+    background-color: var(--bg);
+    color: var(--fg);
+    font-family: var(--font-sans);
+    text-rendering: optimizeLegibility;
+  }
+  ::selection {
+    background-color: var(--accent);
+    color: var(--on-accent);
+  }
+  :focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+  /* Keep anchored headings clear of the sticky header. */
+  [id] {
+    scroll-margin-top: 5rem;
+  }
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+  p,
+  li {
+    text-wrap: pretty;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+}
