@@ -28,7 +28,7 @@ export function ProjectCard({ project, priority = false }: { project: Project; p
         </h3>
         <p className="mt-2 leading-relaxed text-muted">{project.summary}</p>
         <p className="mt-4 font-mono text-sm text-subtle">{project.stack.join(" · ")}</p>
-        <p className="mt-4 text-sm font-medium text-accent" aria-hidden="true">
+        <p className="mt-4 text-sm font-semibold text-accent" aria-hidden="true">
           Read case study →
         </p>
       </div>

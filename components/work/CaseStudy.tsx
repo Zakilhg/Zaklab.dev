@@ -6,7 +6,7 @@ import { ButtonLink } from "@/components/ui/ButtonLink";
 function Block({ title, children }: { title: string; children: ReactNode }) {
   return (
     <section className="grid gap-4 border-t border-border py-10 md:grid-cols-[11rem_1fr] md:gap-12">
-      <h2 className="font-mono text-sm font-medium uppercase tracking-[0.14em] text-subtle">{title}</h2>
+      <h2 className="font-mono text-sm uppercase tracking-[0.14em] text-subtle">{title}</h2>
       <div className="max-w-[64ch] space-y-4 text-lg leading-relaxed">{children}</div>
     </section>
   );

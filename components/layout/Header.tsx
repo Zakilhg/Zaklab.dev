@@ -16,7 +16,7 @@ export function Header() {
   return (
     <header className="sticky top-0 z-20 border-b border-border bg-bg/85 backdrop-blur-md">
       <div className="wrap flex h-16 items-center justify-between gap-4">
-        <Link href="/" className="font-medium tracking-tight">
+        <Link href="/" className="font-semibold tracking-tight">
           {site.name}
         </Link>
         <nav aria-label="Primary" className="hidden md:block">

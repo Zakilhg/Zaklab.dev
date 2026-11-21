@@ -26,7 +26,7 @@ export function Experience() {
         ))}
       </ol>
 
-      <h3 className="mt-16 font-mono text-sm font-medium uppercase tracking-[0.14em] text-subtle">
+      <h3 className="mt-16 font-mono text-sm uppercase tracking-[0.14em] text-subtle">
         Education &amp; training
       </h3>
       <ul className="mt-6 grid gap-4 sm:grid-cols-2">

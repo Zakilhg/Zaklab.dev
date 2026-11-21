@@ -8,7 +8,7 @@ export function Section({ id, title, children }: { id: string; title: string; ch
       <div className="wrap grid gap-6 py-16 sm:py-20 md:grid-cols-[11rem_1fr] md:gap-12 lg:py-24">
         <h2
           id={headingId}
-          className="font-mono text-sm font-medium uppercase tracking-[0.14em] text-subtle md:sticky md:top-24 md:self-start"
+          className="font-mono text-sm uppercase tracking-[0.14em] text-subtle md:sticky md:top-24 md:self-start"
         >
           {title}
         </h2>

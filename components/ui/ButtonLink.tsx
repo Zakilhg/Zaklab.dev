@@ -12,7 +12,7 @@ type Props = {
 };
 
 const base =
-  "inline-flex items-center justify-center gap-2 rounded-md font-medium transition-colors duration-150 ease-out";
+  "inline-flex items-center justify-center gap-2 rounded-md font-semibold transition-colors duration-150 ease-out";
 const sizes = {
   md: "min-h-11 px-4 text-[15px]",
   sm: "min-h-11 px-3 text-sm",

@@ -8,17 +8,20 @@ import { site } from "@/content/site";
 import "./globals.css";
 
 // Self-hosted at build time by next/font: no request to Google at runtime, no layout shift.
+// Two Sans weights only: every extra preloaded file delays LCP on slow mobile connections.
 const sans = IBM_Plex_Sans({
   subsets: ["latin"],
-  weight: ["400", "500", "600"],
+  weight: ["400", "600"],
   variable: "--font-plex-sans",
   display: "swap",
 });
 const mono = IBM_Plex_Mono({
   subsets: ["latin"],
-  weight: ["400", "500"],
+  weight: ["400"],
   variable: "--font-plex-mono",
   display: "swap",
+  // Mono is only used for small labels, never the largest paint — don't compete with Sans.
+  preload: false,
 });
 
 export const viewport: Viewport = {
