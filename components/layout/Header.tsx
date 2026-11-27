@@ -3,7 +3,7 @@ import { NavLinks } from "./NavLinks";
 import { site } from "@/content/site";
 import { projects } from "@/content/projects";
 import { ButtonLink } from "@/components/ui/ButtonLink";
-import { Logo } from "@/components/ui/Logo";
+import { LogoLoader } from "@/components/ui/LogoLoader";
 import { ThemeToggle } from "./ThemeToggle";
 
 const nav = [
@@ -19,7 +19,7 @@ export function Header() {
     <header className="sticky top-0 z-20 border-b border-border bg-bg/85 backdrop-blur-md">
       <div className="wrap flex h-16 items-center justify-between gap-4">
         <Link href="/" className="flex items-center gap-2.5 font-semibold tracking-tight">
-          <Logo className="size-7 shrink-0" />
+          <LogoLoader mode="intro" className="size-7 shrink-0" />
           {site.name}
         </Link>
         <nav aria-label="Primary" className="hidden md:block">

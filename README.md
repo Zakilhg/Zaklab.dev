@@ -81,7 +81,7 @@ Masters live in `public/brand/`:
 
 Colours: ink `#17181A` / emerald `#047857` on light, and `#E8EAED` / mint `#34D399` on dark (`#0B0F14`).
 The favicon (`app/icon.svg`, `app/favicon.ico`) uses a small-size cut with a wider gap before the caret, so it
-stays open at 16 px. In the UI the symbol is `components/ui/Logo.tsx`.
+stays open at 16 px. In the UI the symbol is `components/ui/LogoLoader.tsx` (`mode="intro"` in the header; the default loop is the loading indicator in `app/loading.tsx`).
 
 ## Deploy
 
