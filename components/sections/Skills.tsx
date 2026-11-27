@@ -6,7 +6,7 @@ export function Skills() {
     <Section id="skills" title="Skills">
       <dl className="divide-y divide-border border-y border-border">
         {skills.map((group) => (
-          <div key={group.label} className="grid gap-1 py-4 sm:grid-cols-[9rem_1fr] sm:gap-6">
+          <div key={group.label} data-reveal className="grid gap-1 py-4 sm:grid-cols-[9rem_1fr] sm:gap-6">
             <dt className="font-mono text-sm text-subtle">{group.label}</dt>
             <dd>
               <ul className="flex flex-wrap gap-x-1 gap-y-1">

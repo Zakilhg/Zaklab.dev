@@ -51,6 +51,22 @@ All copy lives in `content/`. You never need to touch a component to update the 
 
 Case studies follow **problem → key decisions → result → next time**. Lead the `summary` with the outcome, and use a number when you have one.
 
+## Motion
+
+Motion is progressive enhancement, handled by one client component (`components/motion/Motion.tsx`). GSAP and
+ScrollTrigger are imported lazily once the browser is idle, so they never block first paint. Sections opt in
+with data attributes:
+
+| Attribute | Effect |
+|---|---|
+| `data-reveal` | Fades and rises in when scrolled into view (only if it starts below the fold) |
+| `data-timeline`, `data-timeline-line`, `data-timeline-dot` | Experience line draws with scroll; dots light up |
+| `data-progress` | Reading-progress bar under the header |
+| `data-spotlight` | Soft accent glow that follows the mouse (desktop only, CSS) |
+
+With `prefers-reduced-motion` nothing animates, and without JavaScript every element is simply visible.
+Also included: scroll-spy in the nav (`NavLinks.tsx`), a copy-email button, and a blinking caret after the name.
+
 ## Brand
 
 The logo is the **Caret Z**: a Z caught mid-keystroke, its last stroke a text caret (it also reads "Zl").

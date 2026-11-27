@@ -4,9 +4,16 @@ import { Section } from "@/components/ui/Section";
 export function Experience() {
   return (
     <Section id="experience" title="Experience">
-      <ol className="space-y-12">
+      <ol data-timeline className="relative space-y-12 pl-8">
+        <span aria-hidden="true" className="absolute bottom-2 left-[5px] top-2 w-px bg-border" />
+        <span data-timeline-line aria-hidden="true" className="absolute bottom-2 left-[5px] top-2 w-px origin-top bg-accent" />
         {experience.map((role) => (
-          <li key={`${role.org}-${role.start}`}>
+          <li key={`${role.org}-${role.start}`} data-reveal className="relative">
+            <span
+              data-timeline-dot
+              aria-hidden="true"
+              className="absolute -left-8 top-1.5 size-[11px] rounded-full border-2 border-accent bg-accent transition-colors duration-300 data-[active=false]:border-border data-[active=false]:bg-bg"
+            />
             <article>
               <header className="flex flex-col gap-1 sm:flex-row sm:items-baseline sm:justify-between sm:gap-6">
                 <h3 className="text-lg font-semibold">
@@ -31,7 +38,7 @@ export function Experience() {
       </h3>
       <ul className="mt-6 grid gap-4 sm:grid-cols-2">
         {education.map((e) => (
-          <li key={e.title} className="rounded-lg border border-border bg-surface p-5">
+          <li key={e.title} data-reveal data-spotlight className="rounded-lg border border-border bg-surface p-5">
             <p className="font-semibold">{e.title}</p>
             <p className="mt-1 text-sm text-muted">{e.org}</p>
             {e.status && (

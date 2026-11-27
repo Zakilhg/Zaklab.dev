@@ -5,7 +5,7 @@ import type { Project } from "@/content/projects";
 /** Whole card is one link target (the title); the stretched ::after keeps it a single tab stop. */
 export function ProjectCard({ project, priority = false }: { project: Project; priority?: boolean }) {
   return (
-    <article className="group relative overflow-hidden rounded-lg border border-border bg-surface transition-colors duration-150 hover:border-subtle">
+    <article data-spotlight className="group relative overflow-hidden rounded-lg border border-border bg-surface transition-colors duration-150 hover:border-subtle">
       {project.cover && (
         <Image
           src={project.cover.src}

@@ -27,6 +27,7 @@ export function Hero() {
 
         <h1 id="hero-heading" className="mt-6 text-4xl font-semibold tracking-tight sm:text-5xl lg:text-6xl">
           {site.name}
+          <span className="caret" aria-hidden="true" />
         </h1>
         <p className="mt-3 text-xl text-muted sm:text-2xl">{site.role}</p>
 
@@ -49,7 +50,7 @@ export function Hero() {
         </div>
       </div>
 
-      <dl className="rounded-lg border border-border bg-surface p-5 font-mono text-sm">
+      <dl data-spotlight className="rounded-lg border border-border bg-surface p-5 font-mono text-sm">
         {facts.map((f) => (
           <div
             key={f.term}

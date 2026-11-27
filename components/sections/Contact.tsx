@@ -1,21 +1,27 @@
 import { site } from "@/content/site";
 import { ButtonLink } from "@/components/ui/ButtonLink";
 import { Section } from "@/components/ui/Section";
+import { CopyEmail } from "./CopyEmail";
 
 export function Contact() {
   return (
     <Section id="contact" title="Contact">
-      <p className="text-3xl font-semibold tracking-tight sm:text-4xl">{site.contact.heading}</p>
-      <p className="mt-4 max-w-[56ch] text-lg leading-relaxed text-muted">
-        {site.contact.body}
-      </p>
-      <a
-        href={`mailto:${site.email}`}
-        className="mt-8 inline-block break-all font-mono text-lg text-accent underline decoration-accent/40 underline-offset-[6px] transition-colors hover:decoration-accent sm:text-2xl"
-      >
-        {site.email}
-      </a>
-      <div className="mt-8 flex flex-wrap gap-3">
+      <div data-reveal>
+        <p className="text-3xl font-semibold tracking-tight sm:text-4xl">{site.contact.heading}</p>
+        <p className="mt-4 max-w-[56ch] text-lg leading-relaxed text-muted">{site.contact.body}</p>
+      </div>
+
+      <div data-reveal className="mt-8 flex flex-wrap items-center gap-x-5 gap-y-3">
+        <a
+          href={`mailto:${site.email}`}
+          className="break-all font-mono text-lg text-accent underline decoration-accent/40 underline-offset-[6px] transition-colors hover:decoration-accent sm:text-2xl"
+        >
+          {site.email}
+        </a>
+        <CopyEmail email={site.email} />
+      </div>
+
+      <div data-reveal className="mt-8 flex flex-wrap gap-3">
         <ButtonLink href={site.links.linkedin} icon="linkedin">
           LinkedIn
         </ButtonLink>

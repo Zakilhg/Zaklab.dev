@@ -9,7 +9,7 @@ export function Work() {
     <Section id="work" title="Selected work">
       <ul className="grid gap-6">
         {projects.map((p, i) => (
-          <li key={p.slug}>
+          <li key={p.slug} data-reveal>
             <ProjectCard project={p} priority={i === 0} />
           </li>
         ))}

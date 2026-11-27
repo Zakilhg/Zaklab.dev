@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { NavLinks } from "./NavLinks";
 import { site } from "@/content/site";
 import { projects } from "@/content/projects";
 import { ButtonLink } from "@/components/ui/ButtonLink";
@@ -22,18 +23,7 @@ export function Header() {
           {site.name}
         </Link>
         <nav aria-label="Primary" className="hidden md:block">
-          <ul className="flex items-center gap-1 text-sm">
-            {nav.map((item) => (
-              <li key={item.href}>
-                <Link
-                  href={item.href}
-                  className="rounded-md px-3 py-2 text-muted transition-colors duration-150 hover:text-fg"
-                >
-                  {item.label}
-                </Link>
-              </li>
-            ))}
-          </ul>
+          <NavLinks items={nav} />
         </nav>
         <div className="flex items-center gap-1">
           <ButtonLink href={site.resume.href} size="sm" variant="secondary">
@@ -42,6 +32,8 @@ export function Header() {
           <ThemeToggle />
         </div>
       </div>
+      {/* Reading progress (scrubbed by components/motion/Motion.tsx; hidden without JS). */}
+      <div data-progress aria-hidden="true" className="absolute inset-x-0 -bottom-px h-0.5 origin-left scale-x-0 bg-accent" />
     </header>
   );
 }

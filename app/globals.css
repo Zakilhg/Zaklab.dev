@@ -97,6 +97,45 @@
   }
 }
 
+/* Hero caret — echoes the logo's half-height caret; blinks like a text cursor. */
+.caret {
+  display: inline-block;
+  width: 0.14em;
+  height: 0.36em;
+  margin-left: 0.14em;
+  background-color: var(--accent);
+  animation: caret-blink 1.1s steps(1) infinite;
+}
+@keyframes caret-blink {
+  50% {
+    opacity: 0;
+  }
+}
+
+/* Pointer spotlight on cards; --x/--y are set by components/motion/Motion.tsx.
+   Drawn as a hover-only background so nothing extra sits behind the text at rest. */
+@media (hover: hover) and (pointer: fine) {
+  [data-spotlight]:hover {
+    background-image: radial-gradient(
+      22rem circle at var(--x, 50%) var(--y, 50%),
+      color-mix(in oklab, var(--accent) 10%, transparent),
+      transparent 70%
+    );
+  }
+}
+
+/* Printing before scrolling must not leave unrevealed content invisible. */
+@media print {
+  [data-reveal] {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+  [data-progress],
+  .caret {
+    display: none;
+  }
+}
+
 @media (prefers-reduced-motion: no-preference) {
   html {
     scroll-behavior: smooth;
@@ -110,5 +149,8 @@
     transition-duration: 0.01ms !important;
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
+  }
+  .caret {
+    animation: none;
   }
 }

@@ -4,6 +4,7 @@ import { ThemeProvider } from "next-themes";
 import { Footer } from "@/components/layout/Footer";
 import { Header } from "@/components/layout/Header";
 import { SkipLink } from "@/components/layout/SkipLink";
+import { Motion } from "@/components/motion/Motion";
 import { site } from "@/content/site";
 import "./globals.css";
 
@@ -69,6 +70,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             {children}
           </main>
           <Footer />
+          <Motion />
         </ThemeProvider>
       </body>
     </html>
