@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { getProject, projects } from "@/content/projects";
+import { site } from "@/content/site";
 import { CaseStudy } from "@/components/work/CaseStudy";
 
 // Every case study is pre-rendered at build time; unknown slugs 404.
@@ -18,8 +19,8 @@ export async function generateMetadata({ params }: PageProps<"/work/[slug]">): P
     title: project.title,
     description: project.summary,
     alternates: { canonical: `/work/${project.slug}` },
-    openGraph: { type: "article", url: `/work/${project.slug}`, title: project.title, description: project.summary },
-    twitter: { title: project.title, description: project.summary },
+    openGraph: { type: "article", siteName: site.name, locale: "en_US", url: `/work/${project.slug}`, title: project.title, description: project.summary },
+    twitter: { card: "summary_large_image", title: project.title, description: project.summary },
   };
 }
 
