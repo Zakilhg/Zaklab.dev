@@ -14,7 +14,7 @@ Live: https://zaklab.dev
 | Theme | `next-themes` (follows the system setting; toggle in the header) |
 | Runtime deps | `next`, `react`, `react-dom`, `next-themes`. Nothing else. |
 
-Every page is pre-rendered to static HTML at build time. The only client-side component is the theme toggle.
+Every page is pre-rendered to static HTML at build time. Client components handle theme switching, section navigation, motion and copying the contact email.
 
 ## Run it
 
