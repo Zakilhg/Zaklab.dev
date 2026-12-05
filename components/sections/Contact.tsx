@@ -1,42 +1,62 @@
 import { site } from "@/content/site";
 import { ButtonLink } from "@/components/ui/ButtonLink";
-import { Section } from "@/components/ui/Section";
 import { CopyEmail } from "./CopyEmail";
 
-export function Contact() {
+export function Contact({ index }: { index: string }) {
   return (
-    <Section id="contact" title="Contact">
-      <div data-reveal>
-        <p className="text-3xl font-semibold tracking-tight sm:text-4xl">{site.contact.heading}</p>
-        <p className="mt-4 max-w-[56ch] text-lg leading-relaxed text-muted">{site.contact.body}</p>
-      </div>
+    <section id="contact" aria-labelledby="contact-heading" className="border-t border-border">
+      <div className="wrap py-20 sm:py-28 lg:py-36">
+        <p className="label text-subtle" aria-hidden="true">
+          ({index})
+        </p>
+        <p className="label mt-4 text-accent">{site.contact.heading}</p>
+        <h2 id="contact-heading" data-split className="display mt-6 text-[clamp(3.5rem,13vw,12rem)]">
+          Let’s <span className="serif">talk</span>
+        </h2>
 
-      <div data-reveal className="mt-8 flex flex-wrap items-center gap-x-5 gap-y-3">
-        <a
-          href={`mailto:${site.email}`}
-          className="break-all font-mono text-lg text-accent underline decoration-accent/40 underline-offset-[6px] transition-colors hover:decoration-accent sm:text-2xl"
-        >
-          {site.email}
-        </a>
-        <CopyEmail email={site.email} />
-      </div>
+        <div className="mt-14 grid gap-10 border-t border-border pt-10 lg:grid-cols-12">
+          <div data-reveal className="lg:col-span-7">
+            <a
+              href={`mailto:${site.email}`}
+              className="draw-underline break-all text-[clamp(1.5rem,4vw,3.25rem)] font-semibold tracking-[-0.03em] text-accent"
+            >
+              {site.email}
+            </a>
+            <p className="mt-5 max-w-[48ch] text-lg leading-relaxed text-muted">{site.contact.body}</p>
+            <div className="mt-6">
+              <CopyEmail email={site.email} />
+            </div>
+          </div>
 
-      <div data-reveal className="mt-8 flex flex-wrap gap-3">
-        <ButtonLink href={site.links.linkedin} icon="linkedin">
-          LinkedIn
-        </ButtonLink>
-        <ButtonLink href={site.links.github} icon="github">
-          GitHub
-        </ButtonLink>
-        {site.links.upwork && (
-          <ButtonLink href={site.links.upwork} icon="arrow-up-right">
-            Upwork
-          </ButtonLink>
-        )}
-        <ButtonLink href={site.resume.href} icon="download">
-          Résumé (PDF)
-        </ButtonLink>
+          <ul data-reveal className="border-t border-border lg:col-span-4 lg:col-start-9">
+            {[
+              { href: site.links.linkedin, label: "LinkedIn" },
+              { href: site.links.github, label: "GitHub" },
+              ...(site.links.upwork ? [{ href: site.links.upwork, label: "Upwork" }] : []),
+            ].map((l) => (
+              <li key={l.label} className="border-b border-border">
+                <a
+                  href={l.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="row-wipe group flex min-h-16 items-center justify-between px-1 text-2xl font-semibold tracking-tight"
+                >
+                  {l.label}
+                  <span aria-hidden="true" className="text-accent transition-transform duration-300 group-hover:-translate-y-1 group-hover:translate-x-1">
+                    ↗
+                  </span>
+                  <span className="sr-only"> (opens in a new tab)</span>
+                </a>
+              </li>
+            ))}
+            <li className="pt-6">
+              <ButtonLink href={site.resume.href} variant="primary" icon="download" magnetic>
+                Résumé (PDF)
+              </ButtonLink>
+            </li>
+          </ul>
+        </div>
       </div>
-    </Section>
+    </section>
   );
 }

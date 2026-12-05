@@ -37,7 +37,7 @@ export function NavLinks({ items }: { items: Item[] }) {
             <Link
               href={item.href}
               aria-current={isActive ? "true" : undefined}
-              className={`relative rounded-md px-3 py-2 transition-colors duration-150 hover:text-fg after:absolute after:inset-x-3 after:-bottom-[13px] after:h-0.5 after:origin-left after:bg-accent after:transition-transform after:duration-300 ${
+              className={`relative rounded-full px-3 py-2 transition-colors duration-150 hover:text-fg after:absolute after:inset-x-3 after:-bottom-[13px] after:h-0.5 after:origin-left after:bg-accent after:transition-transform after:duration-300 ${
                 isActive ? "text-fg after:scale-x-100" : "text-muted after:scale-x-0"
               }`}
             >

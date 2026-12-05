@@ -45,17 +45,46 @@
   --color-accent-soft: var(--accent-soft);
   --font-sans: var(--font-plex-sans), ui-sans-serif, system-ui, sans-serif;
   --font-mono: var(--font-plex-mono), ui-monospace, "SFMono-Regular", monospace;
+  --font-serif: var(--font-instrument), ui-serif, Georgia, serif;
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-/* Page container: 68rem max, 20px gutters on phones, 32px from sm up. */
+/* Page container: 90rem max, 20px gutters on phones, 32px from sm, 48px from lg. */
 @utility wrap {
   width: 100%;
-  max-width: 68rem;
+  max-width: 90rem;
   margin-inline: auto;
   padding-inline: 1.25rem;
   @media (width >= 40rem) {
     padding-inline: 2rem;
   }
+  @media (width >= 64rem) {
+    padding-inline: 3rem;
+  }
+}
+
+/* Oversized display type (hero name, section titles, contact). */
+@utility display {
+  font-weight: 600;
+  letter-spacing: -0.045em;
+  line-height: 0.88;
+}
+
+/* Instrument Serif italic, used for single accent words only. */
+@utility serif {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 400;
+  letter-spacing: -0.01em;
+}
+
+/* Small uppercase label (section indexes, meta). */
+@utility label {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  line-height: 1rem;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
 }
 
 @layer base {
@@ -110,6 +139,118 @@
   50% {
     opacity: 0;
   }
+}
+
+/* ── Hero name: each line rises out of a mask on first paint (CSS only, so it runs before JS). ── */
+.line-mask {
+  display: block;
+  overflow: clip;
+  /* Room for descenders (the g in Lahgaz) without changing the line box. */
+  padding-bottom: 0.22em;
+  margin-bottom: -0.22em;
+}
+.line-mask > span {
+  display: inline-block;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .rise > span {
+    animation: rise 1.1s var(--ease-out-expo) both;
+  }
+  .rise:nth-child(2) > span {
+    animation-delay: 0.08s;
+  }
+  .fade-up {
+    animation: fade-up 0.9s var(--ease-out-expo) 0.35s both;
+  }
+}
+@keyframes rise {
+  from {
+    transform: translateY(105%);
+  }
+}
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+}
+
+/* ── Marquee (decorative; the same list is in the Skills section for screen readers). ── */
+.marquee-track {
+  display: flex;
+  width: max-content;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .marquee-track {
+    animation: marquee 38s linear infinite;
+  }
+  .marquee:hover .marquee-track {
+    animation-play-state: paused;
+  }
+}
+@keyframes marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+/* ── Row hover: an accent wash wipes in from the left (services, experience, contact links).
+   The pseudo-element only exists while hovered, so nothing sits behind the text at rest. ── */
+.row-wipe {
+  position: relative;
+  isolation: isolate;
+}
+@media (hover: hover) {
+  .row-wipe:hover::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: var(--accent-soft);
+    transform-origin: left;
+    animation: wipe 0.6s var(--ease-out-expo) both;
+  }
+}
+@keyframes wipe {
+  from {
+    transform: scaleX(0);
+  }
+}
+
+/* ── Underline that fades in under big links. ── */
+.draw-underline {
+  text-decoration-line: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.18em;
+  text-decoration-color: transparent;
+  transition: text-decoration-color 0.3s ease;
+}
+.draw-underline:hover,
+.draw-underline:focus-visible {
+  text-decoration-color: currentColor;
+}
+
+/* Header slides away while scrolling down and returns on scroll up (set by Motion.tsx). */
+[data-autohide] {
+  transition: transform 0.45s var(--ease-out-expo);
+}
+[data-autohide][data-hidden="true"]:not(:focus-within) {
+  transform: translateY(-100%);
+}
+
+/* Mobile menu (native <dialog>: focus is trapped and Esc closes it for free). */
+.menu-dialog::backdrop {
+  background: transparent;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .menu-dialog[open] li {
+    animation: fade-up 0.6s var(--ease-out-expo) both;
+  }
+  .menu-dialog[open] li:nth-child(2) { animation-delay: 0.04s; }
+  .menu-dialog[open] li:nth-child(3) { animation-delay: 0.08s; }
+  .menu-dialog[open] li:nth-child(4) { animation-delay: 0.12s; }
+  .menu-dialog[open] li:nth-child(5) { animation-delay: 0.16s; }
+  .menu-dialog[open] li:nth-child(6) { animation-delay: 0.2s; }
 }
 
 /* Pointer spotlight on cards; --x/--y are set by components/motion/Motion.tsx.
@@ -191,7 +332,8 @@
     transform: none !important;
   }
   [data-progress],
-  .caret {
+  .caret,
+  .marquee {
     display: none;
   }
 }
@@ -211,6 +353,9 @@
     animation-iteration-count: 1 !important;
   }
   .caret,
+  .rise > span,
+  .fade-up,
+  .marquee-track,
   .zl-top,
   .zl-diag,
   .zl-bottom,
