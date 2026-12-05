@@ -28,26 +28,41 @@ export type Project = {
 
 /**
  * Featured case studies, best first. 2–3 strong ones beat 6 weak ones.
- * The "Selected work" section and /work/* pages only appear once this has entries.
- *
- * TODO(zak): add your first project. Copy this shape:
- *
- * {
- *   slug: "clinic-booking",
- *   title: "Clinic Booking",
- *   summary: "Online booking for a 3-dentist clinic — replaced phone scheduling for 80% of appointments.",
- *   role: "Solo developer (freelance)",
- *   period: "2024",
- *   stack: ["Laravel", "MySQL", "Tailwind CSS"],
- *   links: { live: "https://…", code: "https://github.com/Zakilhg/…" },
- *   cover: { src: "/work/clinic-booking/cover.webp", alt: "Booking calendar showing open slots", width: 1600, height: 1000 },
- *   problem: ["…"],
- *   decisions: [{ title: "Server-rendered Blade over a SPA", body: "…tradeoff…" }],
- *   result: ["…metric…"],
- *   learned: ["…"],
- * }
+ * Copy an existing entry as a template, and lead the summary with the outcome.
  */
 export const projects: Project[] = [
+  // TODO(zak): add a cover screenshot (public/work/learning-platform/cover.webp, 1600×1000),
+  // a link (live demo or repo) and one concrete result if you have one.
+  {
+    "slug": "learning-platform",
+    "title": "Learning Platform",
+    "summary": "A private course platform where learners run Python in the browser and get feedback after each exercise.",
+    "role": "Personal project",
+    "period": "2026",
+    "stack": [
+      "Next.js",
+      "TypeScript",
+      "Supabase",
+      "Pyodide"
+    ],
+    "links": {},
+    "problem": [
+      "A programming lesson needs a way for learners to try an idea and see where it breaks. The platform brings the video, exercise and test results together in one place."
+    ],
+    "decisions": [
+      {
+        "title": "Run Python in the browser",
+        "body": "Pyodide lets learners attempt an exercise without installing Python. Each test starts with a clean Python state so earlier attempts cannot affect the result."
+      },
+      {
+        "title": "Grade the behavior an exercise asks for",
+        "body": "Some exercises ask learners to print an answer. Others ask them to return a value. The grader checks each kind separately, ignoring trailing whitespace in printed output and key order in dictionaries."
+      }
+    ],
+    "result": [
+      "Learners can run a submission, see the expected and actual results for a visible test, and revise their code in the same lesson."
+    ]
+  },
   // TODO(zak): this site was built with an AI pair programmer, and the role line says so.
   // Keep it only if you can walk an interviewer through every decision below (read the code first).
   // Move it below your first real client project once you add one.

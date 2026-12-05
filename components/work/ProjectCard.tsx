@@ -7,6 +7,26 @@ import { Icon } from "@/components/ui/Icon";
 export function ProjectCard({ project, index, priority = false }: { project: Project; index: number; priority?: boolean }) {
   return (
     <article className="group relative">
+      {!project.cover && (
+        // No screenshot yet: a typographic panel instead of a fake image.
+        <div
+          aria-hidden="true"
+          data-spotlight
+          className="flex min-h-64 flex-col justify-between gap-10 overflow-hidden rounded-2xl border border-border bg-surface p-6 sm:aspect-[16/7] sm:p-10"
+        >
+          <p className="label text-accent">{project.role}</p>
+          <p className="display text-[clamp(2.75rem,9vw,8rem)] transition-transform duration-700 ease-[var(--ease-out-expo)] group-hover:translate-x-2">
+            {project.title}
+          </p>
+          <p className="hidden flex-wrap gap-2 sm:flex">
+            {project.stack.map((t) => (
+              <span key={t} className="rounded-full border border-border px-3 py-1 font-mono text-xs text-muted">
+                {t}
+              </span>
+            ))}
+          </p>
+        </div>
+      )}
       {project.cover && (
         <div className="overflow-hidden rounded-2xl border border-border bg-surface">
           <Image
