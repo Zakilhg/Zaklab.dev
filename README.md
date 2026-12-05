@@ -46,7 +46,7 @@ All copy lives in `content/`. You never need to touch a component to update the 
 ### Add a project
 
 1. Put images in `public/work/<slug>/`. Use `.webp` or `.avif` at about 1600 px wide.
-2. Add an entry to the `projects` array in `content/projects.ts`. A commented template sits right above it.
+2. Add an entry to the `projects` array in `content/projects.ts`. Use the Learning Platform entry as an example. Its case study is available at `/work/learning-platform`.
 3. That's all. The "Selected work" section, the nav link, `/work/<slug>`, its social share image and its sitemap entry are all generated from that entry.
 
 Case studies follow **problem → key decisions → result → next time**. Lead the `summary` with the outcome, and use a number when you have one.
