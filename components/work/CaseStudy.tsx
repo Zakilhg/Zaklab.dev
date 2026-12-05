@@ -5,9 +5,9 @@ import { ButtonLink } from "@/components/ui/ButtonLink";
 
 function Block({ title, children }: { title: string; children: ReactNode }) {
   return (
-    <section data-reveal className="grid gap-4 border-t border-border py-10 md:grid-cols-[11rem_1fr] md:gap-12">
-      <h2 className="font-mono text-sm uppercase tracking-[0.14em] text-subtle">{title}</h2>
-      <div className="max-w-[64ch] space-y-4 text-lg leading-relaxed">{children}</div>
+    <section data-reveal className="grid gap-6 border-t border-border py-12 md:grid-cols-12 md:gap-8 md:py-16">
+      <h2 className="label pt-2 text-accent md:col-span-3">{title}</h2>
+      <div className="max-w-[64ch] space-y-4 text-lg leading-relaxed md:col-span-9 lg:col-span-7">{children}</div>
     </section>
   );
 }
@@ -20,20 +20,21 @@ export function CaseStudy({ project }: { project: Project }) {
   ];
 
   return (
-    <article className="wrap pb-20 pt-10 sm:pt-14">
+    <article className="wrap pb-24 pt-10 sm:pt-14">
       <ButtonLink href="/#work" variant="ghost" size="sm" icon="arrow-left" className="-ml-3">
         All work
       </ButtonLink>
 
       <header className="mt-8">
-        <h1 className="text-4xl font-semibold tracking-tight sm:text-5xl">{project.title}</h1>
-        <p className="mt-4 max-w-[60ch] text-xl leading-relaxed text-muted">{project.summary}</p>
+        <p className="label text-accent">Case study</p>
+        <h1 className="display mt-6 text-[clamp(3.5rem,12vw,10rem)]">{project.title}</h1>
+        <p className="mt-8 max-w-[48ch] text-xl leading-relaxed sm:text-2xl sm:leading-snug">{project.summary}</p>
 
-        <dl className="mt-8 grid gap-4 font-mono text-sm sm:grid-cols-3">
+        <dl className="mt-12 grid gap-6 border-t border-border pt-8 sm:grid-cols-3">
           {meta.map((m) => (
             <div key={m.term}>
-              <dt className="text-xs uppercase tracking-[0.12em] text-subtle">{m.term}</dt>
-              <dd className="mt-1">{m.value}</dd>
+              <dt className="label text-subtle">{m.term}</dt>
+              <dd className="mt-2 text-lg">{m.value}</dd>
             </div>
           ))}
         </dl>
@@ -62,7 +63,7 @@ export function CaseStudy({ project }: { project: Project }) {
           height={project.cover.height}
           sizes="(min-width: 1088px) 64rem, 100vw"
           priority
-          className="mt-12 w-full rounded-lg border border-border"
+          className="mt-14 w-full rounded-2xl border border-border"
         />
       )}
 
@@ -76,7 +77,7 @@ export function CaseStudy({ project }: { project: Project }) {
           <ul className="space-y-6">
             {project.decisions.map((d) => (
               <li key={d.title}>
-                <h3 className="font-semibold">{d.title}</h3>
+                <h3 className="text-xl font-semibold tracking-tight">{d.title}</h3>
                 <p className="mt-1 text-muted">{d.body}</p>
               </li>
             ))}
@@ -104,7 +105,7 @@ export function CaseStudy({ project }: { project: Project }) {
                 width={img.width}
                 height={img.height}
                 sizes="(min-width: 1088px) 46rem, 100vw"
-                className="w-full rounded-lg border border-border"
+                className="w-full rounded-2xl border border-border"
               />
             ))}
           </Block>
