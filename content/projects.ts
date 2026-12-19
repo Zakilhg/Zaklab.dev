@@ -31,6 +31,67 @@ export type Project = {
  * Copy an existing entry as a template, and lead the summary with the outcome.
  */
 export const projects: Project[] = [
+  // TODO(zak): the repo is private. Make github.com/Zakilhg/line-check public, then add
+  //   code: "https://github.com/Zakilhg/line-check" to links below. Add `live` once it's deployed.
+  // Built with an AI pair programmer, and the role line says so. Before interviews, be able to
+  // explain the sync engine, the append-only trigger and why retries never double-log.
+  {
+    slug: "line-check",
+    title: "Line Check",
+    summary:
+      "An offline-first food-safety logbook for small kitchens. Crew log fridge and hot-holding temperatures with no signal, and the record can’t be edited after the fact.",
+    role: "Solo · built with AI pair programming",
+    period: "2026",
+    stack: ["Laravel", "PostgreSQL", "React", "TypeScript", "IndexedDB", "PWA"],
+    links: {},
+    cover: {
+      src: "/work/line-check/cover.webp",
+      alt: "Line Check manager dashboard: 7 of 11 checks done, one out-of-range hot-holding reading of 128°F with the action taken, and two overdue checklists",
+      width: 1600,
+      height: 1000,
+    },
+    problem: [
+      "Restaurants have to log cooler and hot-holding temperatures several times a day and show those records to the health inspector. In most small kitchens that’s a clipboard by the walk-in.",
+      "I managed shifts at McDonald’s for two years. The check takes ten seconds; what goes wrong is everything around it. The sheet is in the office, the tablet has no signal in the back, readings get filled in at the end of the shift, and nobody notices the midday check never happened.",
+    ],
+    decisions: [
+      {
+        title: "Save on the device first",
+        body: "Every reading goes into an IndexedDB outbox and shows on screen right away, then syncs when there’s a connection. The app shell is cached by a hand-written service worker, so it opens with no signal at all.",
+      },
+      {
+        title: "Retries that can’t double-log",
+        body: "Each reading gets its UUID on the device and the server stores an id at most once. If the connection drops after the server saved a batch, the retry comes back as duplicates instead of copies. A test reproduces exactly that case.",
+      },
+      {
+        title: "A log nobody can rewrite",
+        body: "A PostgreSQL trigger rejects any update or delete on the readings table, so even a bug can’t change history. A typo is fixed with a new reading that points at the old one, and the inspection report shows both.",
+      },
+      {
+        title: "The server decides what’s safe",
+        body: "The app shows an in-range verdict while you type, but the server recomputes it and stores the limit it checked against. An unsafe reading is refused without a corrective action, and changing a limit later doesn’t rewrite last month’s records.",
+      },
+      {
+        title: "Built for a shared kitchen tablet",
+        body: "Crew sign in with a kitchen code and a 4-digit PIN instead of an email and password, with rate limiting on guesses. Readings taken offline wait on the device for the person who took them.",
+      },
+    ],
+    result: [
+      "Crew can log a reading, lose the connection, keep logging, reload the app offline and have everything reach the server on reconnect. I verified that flow end to end in a real browser.",
+      "Managers get a dashboard of what’s done, overdue and out of range, a checklist editor, crew PINs, and a printable inspection report with CSV export. 27 API tests run against PostgreSQL and 13 front-end tests cover the sync engine, all in CI on every push.",
+    ],
+    learned: [
+      "Switching person still needs a connection, because PINs are checked on the server. Next I’d add Celsius per location, reminders before a checklist goes overdue, and Bluetooth probe thermometers so nobody types a reading at all.",
+    ],
+    gallery: [
+      {
+        src: "/work/line-check/phone.webp",
+        alt: "Two phone screens. Left: the midday checklist offline with two readings marked Not synced yet. Right: a 128°F hot-holding reading flagged out of range, asking what was done about it",
+        width: 1600,
+        height: 1000,
+      },
+    ],
+  },
   // TODO(zak): add a cover screenshot (public/work/learning-platform/cover.webp, 1600×1000),
   // a link (live demo or repo) and one concrete result if you have one.
   {
