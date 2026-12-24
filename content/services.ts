@@ -12,8 +12,8 @@ export const services: Service[] = [
   },
   {
     title: "Back end & data",
-    body: "Laravel and Node.js/Express back ends with REST APIs, backed by MongoDB or a relational database.",
-    tools: ["Laravel", "Node.js", "Express", "MongoDB", "SQL"],
+    body: "Laravel and Node.js/Express back ends with REST APIs, backed by PostgreSQL or MongoDB.",
+    tools: ["Laravel", "Node.js", "Express", "PostgreSQL", "MongoDB"],
   },
   {
     title: "Brief to deploy",

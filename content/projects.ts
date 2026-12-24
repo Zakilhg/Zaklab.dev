@@ -166,7 +166,7 @@ export const projects: Project[] = [
     ],
     // Measured with Lighthouse 12 and axe-core 4 against a production build (December 2026).
     result: [
-      "Lighthouse performance is 100 on desktop and 93–98 on its throttled mobile profile, with zero layout shift. Accessibility, best practices and SEO all score 100.",
+      "Lighthouse performance is 100 on desktop and 92–97 on its throttled mobile profile, with zero layout shift. Accessibility, best practices and SEO all score 100.",
       "axe-core reports zero WCAG 2.2 AA violations in light and dark mode at phone and desktop widths. Updating the site means editing a data file, and Vercel redeploys on every push to main.",
     ],
   },
